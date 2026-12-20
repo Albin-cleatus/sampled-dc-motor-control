@@ -1,0 +1,62 @@
+{
+  "motor": {
+    "resistance_ohm": 1.2,
+    "inductance_h": 0.003,
+    "torque_nm_per_a": 0.055,
+    "back_emf_v_per_rad_s": 0.055,
+    "inertia_kg_m2": 0.0002,
+    "damping_nm_per_rad_s": 0.0002
+  },
+  "gains": {
+    "kp": 0.137,
+    "ki": 2.72727273,
+    "kaw": 30.0
+  },
+  "control_period_s": 0.001,
+  "plant_step_s": 0.00025,
+  "limits": {
+    "step_settle_s": 0.35,
+    "step_overshoot_pct": 15.0,
+    "load_max_deviation_pct": 8.0,
+    "load_recover_s": 0.2,
+    "unload_recover_s": 0.2,
+    "final_error_pct": 1.0
+  },
+  "nominal": {
+    "step_settle_s": 0.169,
+    "step_overshoot_pct": 3.21321942,
+    "load_max_deviation_pct": 4.5699036,
+    "load_recover_s": 0.106,
+    "unload_recover_s": 0.106,
+    "final_error_pct": 9.30591349e-07,
+    "peak_current_a": 9.18626194,
+    "peak_voltage_v": 12.0,
+    "pass": true
+  },
+  "corners": {
+    "tested": 32,
+    "passed": 32,
+    "worst_case_peaks": {
+      "step_settle_s": 0.284,
+      "step_overshoot_pct": 12.4935017,
+      "load_max_deviation_pct": 6.23832394,
+      "load_recover_s": 0.145,
+      "unload_recover_s": 0.145,
+      "final_error_pct": 0.00155761768,
+      "peak_current_a": 12.6476981,
+      "peak_voltage_v": 13.2
+    }
+  },
+  "saturation": {
+    "antiwindup": {
+      "recovery_s": 0.192,
+      "peak_abs_integrator_v": 7.48581027
+    },
+    "no_antiwindup": {
+      "recovery_s": 0.882,
+      "peak_abs_integrator_v": 201.020649
+    },
+    "pass": true
+  },
+  "pass": true
+}
