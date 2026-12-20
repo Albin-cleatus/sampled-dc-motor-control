@@ -91,7 +91,8 @@ def run_report(output):
                       {"pass": antiwindup_pass},
     }
     summary["pass"] = summary["nominal"]["pass"] and all(row["pass"] for row in corners) and antiwindup_pass
-    (output / "metrics.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    (output / "metrics.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n",
+                                         encoding="utf-8", newline="\n")
     return summary
 
 
