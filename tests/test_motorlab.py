@@ -82,8 +82,8 @@ class MotorTests(unittest.TestCase):
             output = Path(temp)
             result = run_report(output)
             self.assertTrue(result["pass"])
-            self.assertEqual(result["corners"]["tested"], 32)
-            self.assertEqual(result["corners"]["passed"], 32)
+            self.assertEqual(result["corners"]["tested"], 64)
+            self.assertEqual(result["corners"]["passed"], 64)
             self.assertTrue(result["saturation"]["pass"])
             first = {path.name: path.read_bytes() for path in output.iterdir()}
             run_report(output)

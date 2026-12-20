@@ -19,6 +19,7 @@
     "step_overshoot_pct": 15.0,
     "load_max_deviation_pct": 8.0,
     "load_recover_s": 0.2,
+    "unload_max_deviation_pct": 8.0,
     "unload_recover_s": 0.2,
     "final_error_pct": 1.0
   },
@@ -27,6 +28,7 @@
     "step_overshoot_pct": 3.21321942,
     "load_max_deviation_pct": 4.5699036,
     "load_recover_s": 0.106,
+    "unload_max_deviation_pct": 4.5699013,
     "unload_recover_s": 0.106,
     "final_error_pct": 9.30591349e-07,
     "peak_current_a": 9.18626194,
@@ -34,16 +36,17 @@
     "pass": true
   },
   "corners": {
-    "tested": 32,
-    "passed": 32,
+    "tested": 64,
+    "passed": 64,
     "worst_case_peaks": {
-      "step_settle_s": 0.284,
-      "step_overshoot_pct": 12.4935017,
-      "load_max_deviation_pct": 6.23832394,
+      "step_settle_s": 0.285,
+      "step_overshoot_pct": 12.5740658,
+      "load_max_deviation_pct": 6.29862719,
       "load_recover_s": 0.145,
+      "unload_max_deviation_pct": 6.29862564,
       "unload_recover_s": 0.145,
-      "final_error_pct": 0.00155761768,
-      "peak_current_a": 12.6513704,
+      "final_error_pct": 0.00157989854,
+      "peak_current_a": 12.8037685,
       "peak_voltage_v": 13.2
     }
   },

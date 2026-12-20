@@ -84,19 +84,20 @@ x[k+1]  = x[k] + T (Ki e[k] + Kaw (v[k] - u[k]))
 
 The tracking profile starts at rest, commands 110 rad/s (approximately 1050 rpm) at 0.1 s, applies an opposing 0.06 N·m load from 0.9 to 1.5 s, and runs until 2.2 s. Settling time is the first time after the event from which every remaining sample in its analysis window is within ±2% of the 110 rad/s target. Overshoot is the maximum positive speed error over the initial step window. The load error is the largest absolute deviation in the load window. Final error uses the last recorded sample at 2.199 s.
 
-The fixed nominal controller is tested against all 32 full-factorial corner combinations of resistance (±20%), inertia (±30%), coupled Kt/Ke (±10%), damping (±25%), and supply (±10%). These are chosen stress-test ranges, not statistical tolerances measured on hardware. The supply constraint is checked for each run. Peak current is the maximum absolute current over all plant substep endpoints, including those between controller samples, and is reported independently because no physical current rating is available.
+The fixed nominal controller is tested against all 64 full-factorial corner combinations of resistance (±20%), inductance (±20%), inertia (±30%), coupled Kt/Ke (±10%), damping (±25%), and supply (±10%). These are chosen stress-test ranges, not statistical tolerances measured on hardware. The supply constraint is checked for each run. Peak current is the maximum absolute current over all plant substep endpoints, including those between controller samples, and is reported independently because no physical current rating is available.
 
 | Metric | Pass criterion | Nominal | Worst corner |
 |---|---:|---:|---:|
-| Step settling | ≤ 0.350 s | 0.169 s | 0.284 s |
-| Initial overshoot | ≤ 15% | 3.21% | 12.49% |
-| Load deviation | ≤ 8% | 4.57% | 6.24% |
+| Step settling | ≤ 0.350 s | 0.169 s | 0.285 s |
+| Initial overshoot | ≤ 15% | 3.21% | 12.57% |
+| Load deviation | ≤ 8% | 4.57% | 6.30% |
 | Load recovery | ≤ 0.200 s | 0.106 s | 0.145 s |
+| Load removal deviation | ≤ 8% | 4.57% | 6.30% |
 | Load removal recovery | ≤ 0.200 s | 0.106 s | 0.145 s |
 | Final error | ≤ 1% | <0.001% | 0.0016% |
-| Peak armature current | Reported | 9.19 A | 12.65 A |
+| Peak armature current | Reported | 9.19 A | 12.80 A |
 
-**32 of 32 corner cases pass the specified tracking criteria.** These worst-case columns summarize independent maxima, which may come from different parameter combinations.
+**64 of 64 corner cases pass the specified tracking criteria.** These worst-case columns summarize independent maxima, which may come from different parameter combinations.
 
 The separate saturation experiment commands 300 rad/s from 0.1 to 0.7 s. This exceeds the nominal no-load equilibrium speed of about 202 rad/s at 12 V. The command then returns to 110 rad/s and the experiment runs until 1.6 s. The antiwindup criterion requires recovery into the ±2% band within 0.30 s, faster than the unprotected PI, and lower peak integrator magnitude.
 

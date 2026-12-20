@@ -15,6 +15,7 @@ LIMITS = {
     "step_overshoot_pct": 15.0,
     "load_max_deviation_pct": 8.0,
     "load_recover_s": 0.20,
+    "unload_max_deviation_pct": 8.0,
     "unload_recover_s": 0.20,
     "final_error_pct": 1.0,
 }
@@ -53,7 +54,7 @@ def run_report(output):
     for scales, motor, supply in parameter_corners():
         outcome = tracking_metrics(simulate(tracking_profile, motor=motor,
                                             gains=gains, supply_v=supply))
-        corners.append(dict(zip(("R_scale", "J_scale", "K_scale", "b_scale", "supply_scale"), scales)) |
+        corners.append(dict(zip(("R_scale", "L_scale", "J_scale", "K_scale", "b_scale", "supply_scale"), scales)) |
                        outcome | {"pass": passed(outcome, supply)})
 
     saturation = []

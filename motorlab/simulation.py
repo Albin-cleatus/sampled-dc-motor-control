@@ -92,11 +92,13 @@ def tracking_metrics(rows):
     target = 110.0
     step = window(rows, 0.1, 0.9)
     load = window(rows, 0.9, 1.5)
+    unload = window(rows, 1.5, 2.2)
     return {
         "step_settle_s": settling_time(rows, 0.1, 0.9, target, target * 0.02),
         "step_overshoot_pct": max(0.0, (max(row.speed_rad_s for row in step) - target) / target * 100),
         "load_max_deviation_pct": max(abs(row.speed_rad_s - target) for row in load) / target * 100,
         "load_recover_s": settling_time(rows, 0.9, 1.5, target, target * 0.02),
+        "unload_max_deviation_pct": max(abs(row.speed_rad_s - target) for row in unload) / target * 100,
         "unload_recover_s": settling_time(rows, 1.5, 2.2, target, target * 0.02),
         "final_error_pct": abs(rows[-1].speed_rad_s - target) / target * 100,
         "peak_current_a": max(row.interval_peak_abs_current_a for row in rows),
@@ -107,11 +109,12 @@ def tracking_metrics(rows):
 def parameter_corners():
     """Full factorial corners; the motor constant pair scales together in SI."""
     nominal = Motor()
-    for r, inertia, k, damping, supply in product((0.8, 1.2), (0.7, 1.3),
+    for r, inductance, inertia, k, damping, supply in product((0.8, 1.2), (0.8, 1.2), (0.7, 1.3),
                                                  (0.9, 1.1), (0.75, 1.25), (0.9, 1.1)):
         motor = replace(nominal, resistance_ohm=nominal.resistance_ohm * r,
+                        inductance_h=nominal.inductance_h * inductance,
                         inertia_kg_m2=nominal.inertia_kg_m2 * inertia,
                         torque_nm_per_a=nominal.torque_nm_per_a * k,
                         back_emf_v_per_rad_s=nominal.back_emf_v_per_rad_s * k,
                         damping_nm_per_rad_s=nominal.damping_nm_per_rad_s * damping)
-        yield (r, inertia, k, damping, supply), motor, 12.0 * supply
+        yield (r, inductance, inertia, k, damping, supply), motor, 12.0 * supply
