@@ -77,9 +77,16 @@ class SpeedPI:
         self.integral_v = 0.0
 
     def update(self, reference_rad_s, measured_rad_s):
+        if not all(isfinite(value) for value in (reference_rad_s, measured_rad_s)):
+            raise ValueError("Reference and measurement must be finite.")
         error = reference_rad_s - measured_rad_s
         raw = self.gains.kp * error + self.integral_v
+        if not isfinite(raw):
+            raise ValueError("Controller command overflowed.")
         voltage = max(-self.supply_v, min(self.supply_v, raw))
-        self.integral_v += self.period_s * (self.gains.ki * error +
-                                          self.gains.kaw * (voltage - raw))
+        integral_next = self.integral_v + self.period_s * (self.gains.ki * error +
+                                                          self.gains.kaw * (voltage - raw))
+        if not isfinite(integral_next):
+            raise ValueError("Controller integral update overflowed.")
+        self.integral_v = integral_next
         return voltage, raw

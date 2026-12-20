@@ -24,7 +24,7 @@ def plot_evidence(evidence, output):
     speed.set(ylabel="Angular speed (rad/s)", title="Speed tracking and load rejection")
     speed.legend(loc="lower right", fontsize=8)
     current.plot(t, [row["current_a"] for row in tracking], color=navy)
-    current.set(ylabel="Armature current (A)", title="Armature current")
+    current.set(ylabel="Armature current (A)", title="Armature current at controller samples")
     voltage.plot(t, [row["voltage_v"] for row in tracking], color=navy)
     voltage.axhline(12, linestyle="--", color=slate, linewidth=1)
     voltage.axhline(-12, linestyle="--", color=slate, linewidth=1)

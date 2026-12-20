@@ -6,7 +6,7 @@ import unittest
 
 from motorlab.model import Motor, SpeedPI, design_pi
 from motorlab.report import run_report
-from motorlab.simulation import simulate, tracking_profile
+from motorlab.simulation import parameter_corners, simulate, tracking_profile
 
 
 class MotorTests(unittest.TestCase):
@@ -39,6 +39,28 @@ class MotorTests(unittest.TestCase):
         self.assertGreater(plain.integral_v, controller.integral_v)
         negative = SpeedPI(gains, 12, 0.001)
         self.assertEqual(negative.update(-300, 0)[0], -12)
+
+    def test_controller_invalid_updates_preserve_state(self):
+        controller = SpeedPI(design_pi(Motor()), 12, 0.001)
+        controller.update(110, 0)
+        previous = controller.integral_v
+        for reference, measurement in ((math.nan, 0), (0, math.inf),
+                                       (-math.inf, 1), (1e308, -1e308)):
+            with self.assertRaises(ValueError):
+                controller.update(reference, measurement)
+            self.assertEqual(controller.integral_v, previous)
+        self.assertTrue(math.isfinite(controller.update(110, 1)[0]))
+
+    def test_peak_current_includes_intermediate_plant_steps(self):
+        gains = design_pi(Motor())
+        substep_peak_detected = False
+        for _, motor, supply in parameter_corners():
+            rows = simulate(tracking_profile, motor=motor, gains=gains, supply_v=supply)
+            peak = max(row.interval_peak_abs_current_a for row in rows)
+            sampled_peak = max(abs(row.current_a) for row in rows)
+            self.assertGreaterEqual(peak, sampled_peak)
+            substep_peak_detected |= peak > sampled_peak
+        self.assertTrue(substep_peak_detected)
 
     def test_step_refinement(self):
         coarse = simulate(tracking_profile, plant_substeps=4)

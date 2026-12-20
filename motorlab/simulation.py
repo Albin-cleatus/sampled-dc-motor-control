@@ -16,6 +16,7 @@ class Sample:
     voltage_v: float
     raw_voltage_v: float
     integrator_v: float
+    interval_peak_abs_current_a: float
 
 
 def simulate(profile, motor=None, gains=None, supply_v=12.0, duration_s=2.2,
@@ -23,7 +24,8 @@ def simulate(profile, motor=None, gains=None, supply_v=12.0, duration_s=2.2,
     """Sample speed, update PI, and hold the voltage over each plant interval.
 
     Row k records the state at t=kT, the command held over [t,t+T), and
-    the integrator immediately after its discrete update. The final row is
+    the integrator immediately after its discrete update. The interval peak
+    includes the starting current and every plant integration substep. The final row is
     the start of the final held interval, not a duplicate terminal sample.
     """
     motor = motor if motor is not None else Motor()
@@ -45,12 +47,15 @@ def simulate(profile, motor=None, gains=None, supply_v=12.0, duration_s=2.2,
         if not all(isfinite(v) for v in (reference, load)):
             raise ValueError("Profile values must be finite.")
         voltage, raw = controller.update(reference, speed)
-        rows.append(Sample(time, reference, load, speed, current, voltage, raw,
-                           controller.integral_v))
+        start_current, start_speed = current, speed
+        interval_peak = abs(current)
         for _ in range(plant_substeps):
             current, speed = motor.advance(current, speed, voltage, load, dt)
+            interval_peak = max(interval_peak, abs(current))
         if not all(isfinite(v) for v in (current, speed, controller.integral_v)):
             raise ValueError("Numerical integration became non-finite.")
+        rows.append(Sample(time, reference, load, start_speed, start_current, voltage, raw,
+                           controller.integral_v, interval_peak))
     return rows
 
 
@@ -94,7 +99,7 @@ def tracking_metrics(rows):
         "load_recover_s": settling_time(rows, 0.9, 1.5, target, target * 0.02),
         "unload_recover_s": settling_time(rows, 1.5, 2.2, target, target * 0.02),
         "final_error_pct": abs(rows[-1].speed_rad_s - target) / target * 100,
-        "peak_current_a": max(abs(row.current_a) for row in rows),
+        "peak_current_a": max(row.interval_peak_abs_current_a for row in rows),
         "peak_voltage_v": max(abs(row.voltage_v) for row in rows),
     }
 
