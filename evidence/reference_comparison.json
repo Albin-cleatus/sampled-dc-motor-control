@@ -1,0 +1,873 @@
+{
+  "reference_period_s": 0.001,
+  "current_error_limit_A": 0.001,
+  "speed_error_limit_rad_s": 0.001,
+  "nominal": {
+    "max_current_error_A": 3.0774437806968535e-06,
+    "max_speed_error_rad_s": 2.1928294695605643e-06,
+    "pass": true
+  },
+  "corner_count": 64,
+  "corner_passed": 64,
+  "worst_current_error": {
+    "scales": [
+      1.2,
+      0.8,
+      1.3,
+      0.9,
+      0.75,
+      1.1
+    ],
+    "max_current_error_A": 1.550794661131505e-05,
+    "max_speed_error_rad_s": 4.980564598966453e-06,
+    "pass": true
+  },
+  "worst_speed_error": {
+    "scales": [
+      1.2,
+      0.8,
+      0.7,
+      1.1,
+      1.25,
+      1.1
+    ],
+    "max_current_error_A": 1.4909064933732452e-05,
+    "max_speed_error_rad_s": 1.1119558898542437e-05,
+    "pass": true
+  },
+  "corners": [
+    {
+      "scales": [
+        0.8,
+        0.8,
+        0.7,
+        0.9,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 3.361855686279114e-06,
+      "max_speed_error_rad_s": 3.1302501222185697e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        0.7,
+        0.9,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 4.108934730240321e-06,
+      "max_speed_error_rad_s": 3.825861262463093e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        0.7,
+        0.9,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 3.361578222893513e-06,
+      "max_speed_error_rad_s": 3.136195936725983e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        0.7,
+        0.9,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 4.108595605956111e-06,
+      "max_speed_error_rad_s": 3.833128364050253e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        0.7,
+        1.1,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 3.199431377609585e-06,
+      "max_speed_error_rad_s": 3.7420207608107603e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        0.7,
+        1.1,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 3.910416127794747e-06,
+      "max_speed_error_rad_s": 4.5735809317548615e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        0.7,
+        1.1,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 3.1990078781518605e-06,
+      "max_speed_error_rad_s": 3.749362158522729e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        0.7,
+        1.1,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 3.909898516951671e-06,
+      "max_speed_error_rad_s": 4.582553762233488e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        1.3,
+        0.9,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 3.5115170948785135e-06,
+      "max_speed_error_rad_s": 1.717116203892033e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        1.3,
+        0.9,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 4.29185422845535e-06,
+      "max_speed_error_rad_s": 2.098697581942588e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        1.3,
+        0.9,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 3.511438292136404e-06,
+      "max_speed_error_rad_s": 1.718820424656542e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        1.3,
+        0.9,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 4.291757914387517e-06,
+      "max_speed_error_rad_s": 2.1007805717232486e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        1.3,
+        1.1,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 3.425662737477353e-06,
+      "max_speed_error_rad_s": 2.0750006490821704e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        1.3,
+        1.1,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 4.18692112447161e-06,
+      "max_speed_error_rad_s": 2.5361119204703186e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        1.3,
+        1.1,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 3.4255435421570724e-06,
+      "max_speed_error_rad_s": 2.07709258148725e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        0.8,
+        1.3,
+        1.1,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 4.18677544011814e-06,
+      "max_speed_error_rad_s": 2.5386687045880763e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        0.7,
+        0.9,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 6.189509580423191e-07,
+      "max_speed_error_rad_s": 8.90167889622262e-07,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        0.7,
+        0.9,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 7.564956181482785e-07,
+      "max_speed_error_rad_s": 1.0879829952514797e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        0.7,
+        0.9,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 6.188122956274356e-07,
+      "max_speed_error_rad_s": 8.927752235265984e-07,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        0.7,
+        0.9,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 7.563261377185881e-07,
+      "max_speed_error_rad_s": 1.091169720801588e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        0.7,
+        1.1,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 5.682874011370131e-07,
+      "max_speed_error_rad_s": 1.0459399764073396e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        0.7,
+        1.1,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 6.945734885022148e-07,
+      "max_speed_error_rad_s": 1.2783710126029746e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        0.7,
+        1.1,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 5.680743049296666e-07,
+      "max_speed_error_rad_s": 1.0491591853067916e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        0.7,
+        1.1,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 6.943130408387788e-07,
+      "max_speed_error_rad_s": 1.282305611027823e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        1.3,
+        0.9,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 6.654880113643458e-07,
+      "max_speed_error_rad_s": 4.951868488589639e-07,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        1.3,
+        0.9,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 8.133742337435024e-07,
+      "max_speed_error_rad_s": 6.052283962887373e-07,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        1.3,
+        0.9,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 6.654489119739537e-07,
+      "max_speed_error_rad_s": 4.959338886223463e-07,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        1.3,
+        0.9,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 8.133264479681657e-07,
+      "max_speed_error_rad_s": 6.061414090652306e-07,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        1.3,
+        1.1,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 6.388308504412521e-07,
+      "max_speed_error_rad_s": 5.934472309121475e-07,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        1.3,
+        1.1,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 7.807932611569868e-07,
+      "max_speed_error_rad_s": 7.25324349915013e-07,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        1.3,
+        1.1,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 6.387714632793973e-07,
+      "max_speed_error_rad_s": 5.943630405624845e-07,
+      "pass": true
+    },
+    {
+      "scales": [
+        0.8,
+        1.2,
+        1.3,
+        1.1,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 7.807206809928857e-07,
+      "max_speed_error_rad_s": 7.264437895670994e-07,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        0.7,
+        0.9,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 1.2452484308589362e-05,
+      "max_speed_error_rad_s": 7.507040496790296e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        0.7,
+        0.9,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 1.521970304363407e-05,
+      "max_speed_error_rad_s": 9.175271737493773e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        0.7,
+        0.9,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 1.2452188992817526e-05,
+      "max_speed_error_rad_s": 7.5162134862694074e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        0.7,
+        0.9,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 1.5219342102135158e-05,
+      "max_speed_error_rad_s": 9.186483127532341e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        0.7,
+        1.1,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 1.2198771460525393e-05,
+      "max_speed_error_rad_s": 9.086581468142896e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        0.7,
+        1.1,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 1.4909609561186699e-05,
+      "max_speed_error_rad_s": 1.110582186125697e-05,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        0.7,
+        1.1,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 1.2198325853418623e-05,
+      "max_speed_error_rad_s": 9.097820909520493e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        0.7,
+        1.1,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 1.4909064933732452e-05,
+      "max_speed_error_rad_s": 1.1119558898542437e-05,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        1.3,
+        0.9,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 1.2688319955600491e-05,
+      "max_speed_error_rad_s": 4.0750074121742585e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        1.3,
+        0.9,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 1.550794661131505e-05,
+      "max_speed_error_rad_s": 4.980564598966453e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        1.3,
+        0.9,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 1.2688235131896874e-05,
+      "max_speed_error_rad_s": 4.077655674894487e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        1.3,
+        0.9,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 1.550784293868901e-05,
+      "max_speed_error_rad_s": 4.9838013551628535e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        1.3,
+        1.1,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 1.2552728605008667e-05,
+      "max_speed_error_rad_s": 4.955149244034729e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        1.3,
+        1.1,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 1.534222385135564e-05,
+      "max_speed_error_rad_s": 6.056293526901513e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        1.3,
+        1.1,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 1.2552601182491685e-05,
+      "max_speed_error_rad_s": 4.958389557607745e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        0.8,
+        1.3,
+        1.1,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 1.534206811282246e-05,
+      "max_speed_error_rad_s": 6.060253894268897e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        0.7,
+        0.9,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 2.3133894284654843e-06,
+      "max_speed_error_rad_s": 2.117136215673554e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        0.7,
+        0.9,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 2.827475968913973e-06,
+      "max_speed_error_rad_s": 2.5876109042144435e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        0.7,
+        0.9,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 2.3132679762838393e-06,
+      "max_speed_error_rad_s": 2.1210767822132937e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        0.7,
+        0.9,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 2.82732752676651e-06,
+      "max_speed_error_rad_s": 2.59242719646835e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        0.7,
+        1.1,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 2.242132445928746e-06,
+      "max_speed_error_rad_s": 2.5510348367063784e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        0.7,
+        1.1,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 2.7403840983097894e-06,
+      "max_speed_error_rad_s": 3.1179314863294394e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        0.7,
+        1.1,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 2.241948262593496e-06,
+      "max_speed_error_rad_s": 2.5558791678648163e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        0.7,
+        1.1,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 2.740158988601138e-06,
+      "max_speed_error_rad_s": 3.1238522444354544e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        1.3,
+        0.9,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 2.379384469897161e-06,
+      "max_speed_error_rad_s": 1.153377204410333e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        1.3,
+        0.9,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 2.9081365733318876e-06,
+      "max_speed_error_rad_s": 1.4096831799648157e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        1.3,
+        0.9,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 2.379349744785486e-06,
+      "max_speed_error_rad_s": 1.1545103788535016e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        1.3,
+        0.9,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 2.9080941326142806e-06,
+      "max_speed_error_rad_s": 1.411068260015469e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        1.3,
+        1.1,
+        0.75,
+        0.9
+      ],
+      "max_current_error_A": 2.341486413648397e-06,
+      "max_speed_error_rad_s": 1.3992625582659457e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        1.3,
+        1.1,
+        0.75,
+        1.1
+      ],
+      "max_current_error_A": 2.8618167275951123e-06,
+      "max_speed_error_rad_s": 1.7102097746857226e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        1.3,
+        1.1,
+        1.25,
+        0.9
+      ],
+      "max_current_error_A": 2.3414340990512983e-06,
+      "max_speed_error_rad_s": 1.400651134630948e-06,
+      "pass": true
+    },
+    {
+      "scales": [
+        1.2,
+        1.2,
+        1.3,
+        1.1,
+        1.25,
+        1.1
+      ],
+      "max_current_error_A": 2.861752787630678e-06,
+      "max_speed_error_rad_s": 1.7119069357640626e-06,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

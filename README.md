@@ -99,6 +99,10 @@ The fixed nominal controller is tested against all 64 full-factorial corner comb
 
 **64 of 64 corner cases pass the specified tracking criteria.** These worst-case columns summarize independent maxima, which may come from different parameter combinations.
 
+An independent analytical reference replays the exact voltage and load held during each 1 ms controller interval. The DC motor's two-state linear model has a constant state matrix `A`, so each reference interval is calculated using the closed-form 2×2 matrix exponential, `x[k+1] = x_ss + exp(AT)(x[k] - x_ss)`. The reference covers both real and complex-conjugate motor eigenvalues and checks against RK4 at all recorded controller sample times. The same nominal case and 64 parameter corners pass 1 mA and 1 mrad/s absolute numerical-error limits. Worst observed errors are 15.51 μA and 11.12 μrad/s.
+
+Run `python -m motorlab.reference` to recreate the [exact-reference comparison](evidence/reference_comparison.json). This replays recorded commands to isolate numerical integration error from differences in controller behavior. The reference solves the stated differential equations exactly under each held input; physical motor identification and discretization of the actual measured system remain separate engineering tasks.
+
 The separate saturation experiment commands 300 rad/s from 0.1 to 0.7 s. This exceeds the nominal no-load equilibrium speed of about 202 rad/s at 12 V. The command then returns to 110 rad/s and the experiment runs until 1.6 s. The antiwindup criterion requires recovery into the ±2% band within 0.30 s, faster than the unprotected PI, and lower peak integrator magnitude.
 
 | Result | With antiwindup | Without antiwindup |
