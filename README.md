@@ -1,6 +1,6 @@
 # Sampled-data DC motor speed control
 
-[![Motor control verification](https://github.com/Albin-cleatus/trial-5/actions/workflows/verify.yml/badge.svg)](https://github.com/Albin-cleatus/trial-5/actions/workflows/verify.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Motor control verification](https://github.com/Albin-cleatus/sampled-dc-motor-control/actions/workflows/verify.yml/badge.svg)](https://github.com/Albin-cleatus/sampled-dc-motor-control/actions/workflows/verify.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A software control-engineering project for a brushed permanent-magnet DC motor. It models the armature and mechanical dynamics, implements a 1 kHz digital PI controller with a voltage-limited ideal drive, and tests disturbance rejection and saturation recovery. The controller is designed from a reduced-order plant, then evaluated against the full two-state electrical and mechanical model with parameter deviations.
 
