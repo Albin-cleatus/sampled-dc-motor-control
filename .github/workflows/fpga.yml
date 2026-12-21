@@ -1,0 +1,31 @@
+name: Basys 3 PI verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install HDL tools
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - name: Generate ROM and validate against floating model
+        run: |
+          python3 -m unittest discover -s tests -p test_fpga_vectors.py -v
+          python3 -m motorlab.fpga_vectors
+      - name: Functional simulation
+        run: |
+          set -o pipefail
+          iverilog -g2012 -Wall -s basys3_tb -o build/basys3/pi_tb rtl/speed_pi_fixed.v fpga/basys3/basys3_top.v tb/basys3_tb.sv
+          vvp build/basys3/pi_tb | tee build/basys3/simulation.log
+      - name: Artix-7 mapping (not timing)
+        run: |
+          yosys -Q -l build/basys3/synthesis.log -p 'read_verilog rtl/speed_pi_fixed.v fpga/basys3/basys3_top.v; synth_xilinx -family xc7 -top basys3_top; check -assert; stat'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: basys3-pi-evidence
+          path: |
+            build/basys3/*.mem
+            build/basys3/*.log

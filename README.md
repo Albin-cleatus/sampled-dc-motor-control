@@ -123,3 +123,13 @@ The separate saturation experiment commands 300 rad/s from 0.1 to 0.7 s. This ex
 ## Practical limitations
 
 The numerical motor has ideal speed measurement and an ideal averaged voltage source. A practical controller requires motor identification, encoder and sampling quantization, current sensing and limiting, PWM/timer and power-stage design, braking/regeneration management, fault detection, and bench verification. Peak modeled current is evidence for sizing and follow-up design; the project makes no hardware performance or safety claims. The source and evidence are released under the [MIT license](LICENSE).
+
+## Basys 3 digital-controller extension
+
+The nominal sampled PI is also implemented as a signed fixed-point RTL core,
+with a 4,096-vector self-test replay of the original floating-point simulation
+and independent integer arithmetic. This validates controller arithmetic, not
+the motor or the power stage. The Basys 3 uses only its clock, center button and
+LEDs; do not connect a motor or external power electronics. See the
+[FPGA verification and bring-up procedure](docs/basys3-pi-bringup.md).
+Vivado fitting, timing closure and physical board validation remain pending.
